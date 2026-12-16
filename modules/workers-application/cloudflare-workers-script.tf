@@ -9,7 +9,7 @@ resource "cloudflare_workers_script" "main" {
   compatibility_flags = var.cloudflare_worker_compatibility_flags
   # module              = var.cloudflare_worker_module
 
-  bindings = var.cloudflare_worker_bindings
+  bindings = local.bindings
 
   keep_assets = true
 
