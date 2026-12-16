@@ -67,3 +67,15 @@ variable "fqdn" {
 variable "name" {
   type = string
 }
+
+variable "d1_database" {
+  type        = bool
+  default     = false
+  description = "Create a D1 database (named after the Worker) and bind it to the Worker"
+}
+
+variable "d1_binding_name" {
+  type        = string
+  default     = "DB"
+  description = "Binding name used to expose the D1 database to the Worker (env.DB by default)"
+}
