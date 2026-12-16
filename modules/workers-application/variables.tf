@@ -6,8 +6,9 @@ variable "cloudflare_account_id" {
 variable "cloudflare_worker_bindings" {
   type = list(object({
     name = string
-    text = string
     type = string
+    text = optional(string)
+    id   = optional(string)
   }))
 
   default = []
