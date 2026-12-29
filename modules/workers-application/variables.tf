@@ -53,11 +53,6 @@ variable "cloudflare_zone_id" {
   description = "Domain ID registered in Cloudflare dashboard, receive as variable because major upgrades broke and this simplify use"
 }
 
-variable "environment" {
-  type        = string
-  description = "Worker environment, e.g. production"
-}
-
 variable "fqdn" {
   type        = string
   description = "Full hostname that serves the Worker"

@@ -3,7 +3,6 @@ module "worker" {
   source = "../../modules/workers-application"
 
   name                  = "api-example-com"
-  environment           = "production"
   fqdn                  = "api.${var.domain}"
   cloudflare_account_id = var.cloudflare_account_id
   cloudflare_zone_id    = var.cloudflare_zone_id

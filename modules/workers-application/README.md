@@ -12,7 +12,6 @@ module "worker" {
   source = "git::https://github.com/patomenor/terraform-cloudflare.git//modules/workers-application?ref=<commit-sha>"
 
   name                  = "api-example-com"
-  environment           = "production"
   fqdn                  = "api.example.com"
   cloudflare_account_id = var.cloudflare_account_id
   cloudflare_zone_id    = var.cloudflare_zone_id
@@ -36,7 +35,6 @@ Full examples: [basic](../../examples/workers-application) and
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
 | `name` | Worker script name, also used as the D1 database name | `string` | n/a | yes |
-| `environment` | Worker environment, e.g. `production` | `string` | n/a | yes |
 | `fqdn` | Full hostname that serves the Worker | `string` | n/a | yes |
 | `cloudflare_account_id` | Account ID | `string` | n/a | yes |
 | `cloudflare_zone_id` | Zone ID | `string` | n/a | yes |
