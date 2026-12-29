@@ -1,9 +1,10 @@
 variable "cloudflare_account_id" {
-  type = string
+  type        = string
+  description = "Account ID registered in Cloudflare dashboard"
 }
 
 variable "cloudflare_preview_config" {
-  description = "Configuração do ambiente de produção"
+  description = "Preview environment configuration"
   type = object({
     env_vars = map(object({
       type  = string
@@ -18,7 +19,7 @@ variable "cloudflare_preview_config" {
 }
 
 variable "cloudflare_production_config" {
-  description = "Configuração do ambiente de produção"
+  description = "Production environment configuration"
   type = object({
     env_vars = map(object({
       type  = string
@@ -33,8 +34,9 @@ variable "cloudflare_production_config" {
 }
 
 variable "cloudflare_production_branch" {
-  type    = string
-  default = "main"
+  type        = string
+  description = "Git branch used for production deployments"
+  default     = "main"
 }
 
 variable "cloudflare_zone_id" {
@@ -43,14 +45,17 @@ variable "cloudflare_zone_id" {
 }
 
 variable "domain" {
-  type = string
+  type        = string
+  description = "Zone domain, e.g. example.com"
 }
 
 variable "name" {
-  type = string
+  type        = string
+  description = "Pages project name"
 }
 
 variable "subdomain" {
-  type    = string
-  default = "@"
+  type        = string
+  description = "Subdomain that serves the project, @ for the apex"
+  default     = "@"
 }

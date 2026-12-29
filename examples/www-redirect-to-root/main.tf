@@ -2,9 +2,8 @@
 module "www_redirect" {
   source = "../../modules/www-redirect-to-root"
 
-  domain                = var.domain
-  cloudflare_account_id = var.cloudflare_account_id
-  cloudflare_zone_id    = var.cloudflare_zone_id
+  domain             = var.domain
+  cloudflare_zone_id = var.cloudflare_zone_id
 
   rules = [
     {

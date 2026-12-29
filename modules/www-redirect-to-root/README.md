@@ -13,9 +13,8 @@ www.example.com/post?id=1  ->  https://example.com/post?id=1
 module "www_redirect" {
   source = "git::https://github.com/patomenor/terraform-cloudflare.git//modules/www-redirect-to-root?ref=<commit-sha>"
 
-  domain                = "example.com"
-  cloudflare_account_id = var.cloudflare_account_id
-  cloudflare_zone_id    = var.cloudflare_zone_id
+  domain             = "example.com"
+  cloudflare_zone_id = var.cloudflare_zone_id
 }
 ```
 
@@ -36,7 +35,6 @@ before reaching an origin.
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
 | `domain` | Apex domain | `string` | n/a | yes |
-| `cloudflare_account_id` | Account ID. Currently not used by any resource | `string` | n/a | yes |
 | `cloudflare_zone_id` | Zone ID | `string` | n/a | yes |
 | `rules` | [Extra rules](#extra-rules) for the ruleset | `any` | `[]` | no |
 | `ruleset` | Alias for `rules`. If both are set, both are added | `any` | `[]` | no |

@@ -8,12 +8,7 @@ variable "cloudflare_account_id" {
   description = "Account ID registered in Cloudflare dashboard, receive as variable because major upgrades broke and this simplify use"
 }
 
-variable "cloudflare_zone_id" {
-  type        = string
-  description = "Domain ID registered in Cloudflare dashboard, receive as variable because major upgrades broke and this simplify use"
-}
-
 variable "domain" {
   type        = string
-  description = "Default to get zone info"
+  description = "Domain, used only in the token name"
 }

@@ -4,7 +4,6 @@ module "worker" {
 
   name                  = "app-example-com"
   environment           = "production"
-  domain                = var.domain
   fqdn                  = "app.${var.domain}"
   cloudflare_account_id = var.cloudflare_account_id
   cloudflare_zone_id    = var.cloudflare_zone_id

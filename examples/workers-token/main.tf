@@ -6,7 +6,6 @@ module "workers_token" {
 
   domain                = var.domain
   cloudflare_account_id = var.cloudflare_account_id
-  cloudflare_zone_id    = var.cloudflare_zone_id
   allowed_ip_range      = data.github_ip_ranges.main.actions
 }
 

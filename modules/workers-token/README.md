@@ -17,7 +17,6 @@ module "workers_token" {
 
   domain                = "example.com"
   cloudflare_account_id = var.cloudflare_account_id
-  cloudflare_zone_id    = var.cloudflare_zone_id
   allowed_ip_range      = data.github_ip_ranges.main.actions
 }
 ```
@@ -42,7 +41,6 @@ It has no D1 permission, so it can't apply D1 migrations.
 | ---- | ----------- | ---- | ------- | :------: |
 | `domain` | Domain, used only in the token name | `string` | n/a | yes |
 | `cloudflare_account_id` | Account ID | `string` | n/a | yes |
-| `cloudflare_zone_id` | Zone ID. Currently not used by any resource | `string` | n/a | yes |
 | `allowed_ip_range` | IPs/CIDRs allowed to use the token | `list(string)` | n/a | yes |
 
 ## Outputs

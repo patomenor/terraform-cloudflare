@@ -4,6 +4,7 @@ variable "cloudflare_account_id" {
 }
 
 variable "cloudflare_worker_bindings" {
+  description = "Worker bindings, each with name, type and either text (text values) or id (other resources)"
   type = list(object({
     name = string
     type = string
@@ -15,13 +16,15 @@ variable "cloudflare_worker_bindings" {
 }
 
 variable "cloudflare_worker_compatibility_date" {
-  type    = string
-  default = "2024-10-10"
+  type        = string
+  description = "Workers runtime compatibility date, in YYYY-MM-DD format"
+  default     = "2024-10-10"
 }
 
 variable "cloudflare_worker_compatibility_flags" {
-  type    = list(string)
-  default = []
+  type        = list(string)
+  description = "Workers runtime compatibility flags"
+  default     = []
 }
 
 # variable "cloudflare_worker_module" {
@@ -30,8 +33,9 @@ variable "cloudflare_worker_compatibility_flags" {
 # }
 
 variable "cloudflare_worker_script_content" {
-  type    = string
-  default = <<EOF
+  type        = string
+  description = "Initial script content, ignored after creation because deployment is via CI"
+  default     = <<EOF
 export default {
   async fetch(request) {
     const data = {
@@ -49,23 +53,19 @@ variable "cloudflare_zone_id" {
   description = "Domain ID registered in Cloudflare dashboard, receive as variable because major upgrades broke and this simplify use"
 }
 
-variable "domain" {
-  type        = string
-  description = "Default domain to use in another workspaces"
-}
-
 variable "environment" {
   type        = string
-  description = "production"
+  description = "Worker environment, e.g. production"
 }
 
 variable "fqdn" {
   type        = string
-  description = "full name domain"
+  description = "Full hostname that serves the Worker"
 }
 
 variable "name" {
-  type = string
+  type        = string
+  description = "Worker script name, also used as the D1 database name"
 }
 
 variable "d1_database" {

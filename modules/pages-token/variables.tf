@@ -5,9 +5,10 @@ variable "allowed_ip_range" {
 
 variable "cloudflare_account_id" {
   type        = string
+  description = "Account ID registered in Cloudflare dashboard, the token is limited to it"
 }
 
 variable "domain" {
   type        = string
-  description = "Default to get zone info"
+  description = "Domain, used only in the token name"
 }

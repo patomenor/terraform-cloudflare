@@ -5,14 +5,14 @@ locals {
   cloudflare_pages_read_perm = element(
     local.groups_list.result,
     index(
-      local.groups_list.result.*.name,
+      local.groups_list.result[*].name,
       "Pages Read"
     )
   )
   cloudflare_pages_write_perm = element(
     local.groups_list.result,
     index(
-      local.groups_list.result.*.name,
+      local.groups_list.result[*].name,
       "Pages Write"
     )
   )

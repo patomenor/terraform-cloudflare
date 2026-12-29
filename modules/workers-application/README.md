@@ -13,7 +13,6 @@ module "worker" {
 
   name                  = "api-example-com"
   environment           = "production"
-  domain                = "example.com"
   fqdn                  = "api.example.com"
   cloudflare_account_id = var.cloudflare_account_id
   cloudflare_zone_id    = var.cloudflare_zone_id
@@ -38,7 +37,6 @@ Full examples: [basic](../../examples/workers-application) and
 | ---- | ----------- | ---- | ------- | :------: |
 | `name` | Worker script name, also used as the D1 database name | `string` | n/a | yes |
 | `environment` | Worker environment, e.g. `production` | `string` | n/a | yes |
-| `domain` | Zone domain. Currently not used by any resource | `string` | n/a | yes |
 | `fqdn` | Full hostname that serves the Worker | `string` | n/a | yes |
 | `cloudflare_account_id` | Account ID | `string` | n/a | yes |
 | `cloudflare_zone_id` | Zone ID | `string` | n/a | yes |

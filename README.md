@@ -1,7 +1,7 @@
 # terraform-cloudflare
 
-OpenTofu/Terraform modules for Cloudflare Workers, Pages, API tokens and
-redirects.
+OpenTofu/Terraform modules for Cloudflare Workers, Pages, API tokens,
+email records and redirects.
 
 ## Modules
 
@@ -11,6 +11,8 @@ redirects.
 | [`pages-project`](modules/pages-project) | Pages project with custom domain and DNS record | [basic](examples/pages-project) |
 | [`workers-token`](modules/workers-token) | API token to deploy Workers, limited to a list of IPs | [GitHub Actions](examples/workers-token) |
 | [`pages-token`](modules/pages-token) | API token to deploy Pages, limited to a list of IPs | [GitHub Actions](examples/pages-token) |
+| [`mailgun-records`](modules/mailgun-records) | Mailgun domain, SMTP credential and their DNS records | n/a |
+| [`migadu-records`](modules/migadu-records) | DNS records to host a domain's email in Migadu | n/a |
 | [`www-redirect-to-root`](modules/www-redirect-to-root) | Redirects `www.<domain>` to `<domain>`, with optional extra rules | [with an extra rule](examples/www-redirect-to-root) |
 
 Each module's README lists its inputs, outputs and the permissions it needs.
@@ -21,6 +23,8 @@ Each module's README lists its inputs, outputs and the permissions it needs.
 | ---- | ------- |
 | OpenTofu or Terraform | `~> 1.11.1` |
 | [`cloudflare/cloudflare`](https://registry.terraform.io/providers/cloudflare/cloudflare/5.15.0/docs) | `5.15.0` |
+| [`wgebis/mailgun`](https://registry.terraform.io/providers/wgebis/mailgun/0.7.7/docs) | `0.7.7`, only for `mailgun-records` |
+| [`hashicorp/random`](https://registry.terraform.io/providers/hashicorp/random/latest/docs) | `~> 3.0`, only for `mailgun-records` |
 
 ## Usage
 
