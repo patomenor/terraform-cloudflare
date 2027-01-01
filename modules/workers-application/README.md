@@ -29,12 +29,13 @@ Full examples: [basic](../../examples/workers-application) and
 | `cloudflare_workers_custom_domain` | Serves the Worker on `fqdn` |
 | `cloudflare_workers_route` | Routes `<fqdn>/*` to the Worker |
 | `cloudflare_d1_database` | Only when `d1_database = true` |
+| `random_uuid` | UUID v4 suffix of the D1 database name, only when `d1_database = true` |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
-| `name` | Worker script name, also used as the D1 database name | `string` | n/a | yes |
+| `name` | Worker script name, also used as the D1 database name prefix | `string` | n/a | yes |
 | `fqdn` | Full hostname that serves the Worker | `string` | n/a | yes |
 | `cloudflare_account_id` | Account ID | `string` | n/a | yes |
 | `cloudflare_zone_id` | Zone ID | `string` | n/a | yes |
@@ -71,8 +72,8 @@ Only these four attributes are supported, so binding types that need others
 
 ## D1 database
 
-With `d1_database = true`, the module creates a database named after the Worker
-and binds it as `env.DB` (change the name with `d1_binding_name`):
+With `d1_database = true`, the module creates a database named `<name>-<uuid4>`
+and binds it as `env.DB` (change the binding name with `d1_binding_name`):
 
 ```js
 export default {

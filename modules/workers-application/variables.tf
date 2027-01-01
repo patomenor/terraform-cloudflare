@@ -60,13 +60,13 @@ variable "fqdn" {
 
 variable "name" {
   type        = string
-  description = "Worker script name, also used as the D1 database name"
+  description = "Worker script name, also used as the D1 database name prefix"
 }
 
 variable "d1_database" {
   type        = bool
   default     = false
-  description = "Create a D1 database (named after the Worker) and bind it to the Worker"
+  description = "Create a D1 database (named <name>-<uuid4>) and bind it to the Worker"
 }
 
 variable "d1_binding_name" {
